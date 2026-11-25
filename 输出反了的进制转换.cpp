@@ -1,0 +1,75 @@
+#include<stdio.h>
+int main()
+{
+	int n,r;
+	while(scanf("%d%d",&n,&r)!=EOF)
+	{
+		if(r<10)
+		{
+			if(n>0)
+			{
+				while(n>0)
+				{
+					printf("%d",n%r);
+					n/=r;
+				}
+                printf("\n");
+			}
+			else
+			{
+				n=-n;
+				printf("-");
+				while(n>0)
+				{
+					printf("%d",n%r);
+					n/=r;
+				}
+                printf("\n");
+			}
+		}
+		else if(r==10)
+		{
+			printf("%d\n",n);	
+		}
+		else
+		{
+			if(n>0)
+			{
+				while(n>0)
+				{
+					char c='A';
+					if(n%r>9)
+					{
+						printf("%c",c+(n%r-10));
+					}
+					else
+					{
+						printf("%d",n%r);
+					}
+					n/=r;
+				}
+				printf("\n");
+			}
+			else
+			{
+				n=-n;
+				printf("-");
+				while(n>0)
+				{
+					char c='A';
+					if(n%r>9)
+					{
+						printf("%c",c+(n%r-9));
+					}
+					else
+					{
+						printf("%d",n%r);
+					}
+					n/=r;
+				}
+				printf("\n");
+			}
+		}
+	}
+	return 0;
+}
